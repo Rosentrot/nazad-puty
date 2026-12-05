@@ -1,7 +1,5 @@
 
 
-
-/* Базовые стили */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -30,7 +28,6 @@ body {
     overflow-y: auto;
 }
 
-/* Обертка для центрирования логотипа, текста и формы */
 .auth-wrapper {
     display: flex;
     flex-direction: column;
@@ -43,7 +40,6 @@ body {
     text-align: center;
 }
 
-/* Большой логотип вне рамки */
 .auth-logo {
     width: 300px;
     max-width: 85%;
@@ -52,7 +48,6 @@ body {
     display: block;
 }
 
-/* Надпись о межсетевом интерфейсе */
 .auth-subtitle {
     color: #d0d0d0;
     font-size: 16px;
@@ -62,7 +57,6 @@ body {
     text-transform: uppercase;
 }
 
-/* Рамка формы входа */
 .auth-box {
     background: #0a0a0a;
     border: 1px solid #2a2a2a;
@@ -124,7 +118,6 @@ body {
     display: none;
 }
 
-/* Заметное предупреждение вне рамки */
 .auth-warning {
     margin-top: 25px;
     padding: 12px 18px;
@@ -138,7 +131,6 @@ body {
     max-width: 440px;
 }
 
-/* Подвал на странице входа */
 .auth-footer {
     width: 100%;
     background-color: #0a0a0a;
@@ -163,23 +155,25 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 60px;
+    min-height: 60px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    flex-wrap: wrap;
 }
 
 nav ul {
     list-style: none;
     display: flex;
-    gap: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 nav button {
     background: none;
     border: none;
     color: #e0e0e0;
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
-    padding: 18px 10px;
+    padding: 18px 12px;
     border-bottom: 3px solid transparent;
     transition: all 0.2s;
     display: flex;
@@ -192,7 +186,6 @@ nav button:hover, nav button.active {
     border-bottom: 3px solid #9e2a2b;
 }
 
-/* Красный значок непрочитанных сообщений */
 .badge {
     background-color: #9e2a2b;
     color: #ffffff;
@@ -242,6 +235,11 @@ h1 {
     color: #1a1a1a;
 }
 
+.empty-placeholder {
+    color: #777777;
+    font-style: italic;
+}
+
 /* Стили раздела Почта */
 .mail-list {
     border: 1px solid #e0e0e0;
@@ -254,11 +252,20 @@ h1 {
     padding: 15px;
     cursor: pointer;
     background-color: #ffffff;
+    border-bottom: 1px solid #eeeeee;
     transition: background 0.2s;
 }
 
+.email-item:last-child {
+    border-bottom: none;
+}
+
 .email-item:hover {
-    background-color: #f9f9f9;
+    background-color: #f5f5f5;
+}
+
+.email-item.selected {
+    background-color: #f0f4f8;
 }
 
 .email-item.unread {
@@ -277,6 +284,18 @@ h1 {
 .email-sender {
     color: #1a1a1a;
     font-size: 15px;
+}
+
+.email-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.email-date {
+    color: #888888;
+    font-size: 13px;
+    font-weight: normal;
 }
 
 .email-status {
@@ -315,8 +334,8 @@ h1 {
 }
 
 .email-body {
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.6;
     color: #1a1a1a;
 }
 
