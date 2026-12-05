@@ -403,3 +403,95 @@ footer {
     font-size: 14px;
     margin-top: auto;
 }
+
+body {
+    background-color: #000000;
+    color: #e0e0e0;
+}
+
+header {
+    background-color: #0a0a0a;
+    border-bottom: 1px solid #222222;
+}
+
+main {
+    background-color: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    color: #e0e0e0;
+}
+
+h1 {
+    color: #ffffff;
+    border-bottom: 1px solid #222222;
+    padding-bottom: 12px;
+}
+
+/* Почта в темной теме */
+.mail-list {
+    border-color: #2a2a2a;
+}
+
+.email-item {
+    background-color: #111111;
+    border-bottom-color: #222222;
+}
+
+.email-item:hover {
+    background-color: #181818;
+}
+
+.email-item.selected {
+    background-color: #1f1414;
+}
+
+.email-item.unread {
+    background-color: #1a0b0b;
+    border-left: 4px solid #8c2323;
+}
+
+.email-sender {
+    color: #ffffff;
+}
+
+.email-preview {
+    color: #999999;
+}
+
+.email-date {
+    color: #777777;
+}
+
+/* Окно чтения письма */
+.email-view {
+    background-color: #111111;
+    border-color: #2a2a2a;
+}
+
+.email-meta p {
+    color: #cccccc;
+}
+
+.email-meta strong {
+    color: #ff6b6b;
+}
+
+.email-view hr {
+    border-top-color: #2a2a2a;
+}
+
+.email-body {
+    color: #e0e0e0;
+}
+
+/* Заглушки пустых разделов */
+.empty-placeholder {
+    color: #888888;
+}
+
+/* Подвал */
+footer {
+    background-color: #0a0a0a;
+    border-top: 1px solid #1f1f1f;
+    color: #777777;
+}
