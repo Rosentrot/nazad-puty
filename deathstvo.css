@@ -1,0 +1,386 @@
+
+
+
+/* Базовые стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Экран блокировки (окно входа) */
+#auth-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+/* Обертка для центрирования логотипа, текста и формы */
+.auth-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+    max-width: 520px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+/* Большой логотип вне рамки */
+.auth-logo {
+    width: 300px;
+    max-width: 85%;
+    height: auto;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* Надпись о межсетевом интерфейсе */
+.auth-subtitle {
+    color: #d0d0d0;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+/* Рамка формы входа */
+.auth-box {
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    padding: 32px 28px;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+}
+
+.auth-box h2 {
+    margin-bottom: 20px;
+    color: #e0e0e0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background-color: #141414;
+    border: 1px solid #333333;
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.auth-box input::placeholder {
+    color: #777777;
+}
+
+.auth-box input:focus {
+    outline: none;
+    border-color: #9e2a2b;
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 12px;
+    background-color: #8c2323;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.auth-box button:hover {
+    background-color: #b02a2a;
+}
+
+#error-msg {
+    color: #ff4d4d;
+    margin-top: 12px;
+    font-size: 14px;
+    display: none;
+}
+
+/* Заметное предупреждение вне рамки */
+.auth-warning {
+    margin-top: 25px;
+    padding: 12px 18px;
+    background-color: rgba(140, 35, 35, 0.15);
+    border: 1px solid #8c2323;
+    border-radius: 6px;
+    color: #ff6b6b;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 440px;
+}
+
+/* Подвал на странице входа */
+.auth-footer {
+    width: 100%;
+    background-color: #0a0a0a;
+    border-top: 1px solid #1f1f1f;
+    color: #777777;
+    text-align: center;
+    padding: 15px 30px;
+    font-size: 14px;
+}
+
+/* Основной контент сайта */
+#main-site {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Верхняя навигация */
+header {
+    background-color: #1a1a1a;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #e0e0e0;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 18px 10px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav button:hover, nav button.active {
+    color: #ffffff;
+    border-bottom: 3px solid #9e2a2b;
+}
+
+/* Красный значок непрочитанных сообщений */
+.badge {
+    background-color: #9e2a2b;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 10px;
+}
+
+.logout-btn {
+    background-color: #8c2323;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: #b02a2a;
+}
+
+/* Контейнер разделов */
+main {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    flex: 1;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+/* Стили раздела Почта */
+.mail-list {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.email-item {
+    padding: 15px;
+    cursor: pointer;
+    background-color: #ffffff;
+    transition: background 0.2s;
+}
+
+.email-item:hover {
+    background-color: #f9f9f9;
+}
+
+.email-item.unread {
+    background-color: #fff6f6;
+    border-left: 4px solid #9e2a2b;
+    font-weight: 600;
+}
+
+.email-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.email-sender {
+    color: #1a1a1a;
+    font-size: 15px;
+}
+
+.email-status {
+    background-color: #9e2a2b;
+    color: white;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.email-preview {
+    color: #666666;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* Окно чтения письма */
+.email-view {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 20px;
+    background-color: #fafafa;
+}
+
+.email-meta p {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #333333;
+}
+
+.email-view hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 15px 0;
+}
+
+.email-body {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1a1a1a;
+}
+
+/* Всплывающее уведомление */
+.toast {
+    position: fixed;
+    bottom: 65px;
+    right: 25px;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border-left: 4px solid #9e2a2b;
+    padding: 15px 20px;
+    border-radius: 6px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    cursor: pointer;
+    z-index: 900;
+    min-width: 260px;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.toast-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    color: #ff6b6b;
+}
+
+.toast-close {
+    font-size: 20px;
+    line-height: 1;
+    color: #999;
+    padding-left: 10px;
+}
+
+.toast-close:hover {
+    color: #fff;
+}
+
+.toast p {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.toast-hint {
+    font-size: 11px;
+    color: #999999;
+}
+
+/* Подвал основной страницы */
+footer {
+    background-color: #1a1a1a;
+    color: #999999;
+    text-align: center;
+    padding: 15px 30px;
+    font-size: 14px;
+    margin-top: auto;
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosentrot — Личный портал</title>
+    <!-- Подключение файла стилей -->
+    <link rel="stylesheet" href="deathstvo.css">
+</head>
+<body>
+
+    <!-- Экран авторизации -->
+    <div id="auth-overlay">
+        <div class="auth-wrapper">
+            <!-- Логотип вынесен за пределы рамки и увеличен -->
+            <img src="https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1OccXYYt75JnspnqmyfT-reyYRUhyHcLq_eDmG7MVHKdZssdqB0WOUhOaXc9FiGSXprW-fy60RB5gyQd76Az4c8wM&expires=1796482975527" alt="Логотип Rosentrot" class="auth-logo">
+            
+            <!-- Надпись о межсетевом интерфейсе -->
+            <p class="auth-subtitle">Межсетевой интерфейс только для сотрудников Rosentrot.org</p>
+
+            <!-- Рамка с формой логина -->
+            <div class="auth-box">
+                <h2>Вход в систему</h2>
+                <form id="login-form">
+                    <input type="text" id="username" placeholder="Логин" required>
+                    <input type="password" id="password" placeholder="Пароль" required>
+                    <button type="submit">Войти</button>
+                    <p id="error-msg">Неверный логин или пароль!</p>
+                </form>
+            </div>
+
+            <!-- Заметное предупреждение для посторонних вне рамки -->
+            <div class="auth-warning">
+                Если вы не являетесь сотрудником компании Rosentrot, пожалуйста закройте страницу
+            </div>
+        </div>
+
+        <!-- Подвал на экране входа -->
+        <footer class="auth-footer">
+            <p>© 2009 Rosentrot.net Все права защищены.</p>
+        </footer>
+    </div>
+
+    <!-- Основной сайт -->
+    <div id="main-site">
+        <header>
+            <nav>
+                <ul>
+                    <li><button id="btn-home" class="nav-btn active" onclick="openTab('home', this)">Главная</button></li>
+                    <li>
+                        <button id="btn-mail" class="nav-btn" onclick="openTab('mail', this)">
+                            Почта <span id="mail-badge" class="badge">1</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            <button class="logout-btn" onclick="logout()">Выйти</button>
+        </header>
+
+        <main>
+            <!-- Раздел Главная -->
+            <section id="home" class="tab-content active">
+                <h1>Главная страница</h1>
+                <p>Добро пожаловать, <strong>vladimir1995</strong>! Вы успешно вошли в систему.</p>
+            </section>
+
+            <!-- Раздел Почта -->
+            <section id="mail" class="tab-content">
+                <h1>Почта</h1>
+                
+                <!-- Список входящих писем -->
+                <div class="mail-list">
+                    <div id="email-item-1" class="email-item unread" onclick="openEmail()">
+                        <div class="email-header">
+                            <span class="email-sender">От: vladislavku@gmail.com</span>
+                            <span id="email-status" class="email-status">Новое</span>
+                        </div>
+                        <div class="email-preview">Кому: vladimir1995 — Сообщение...</div>
+                    </div>
+                </div>
+
+                <!-- Окно просмотра выбранного письма -->
+                <div id="email-view" class="email-view" style="display: none;">
+                    <div class="email-meta">
+                        <p><strong>От:</strong> vladislavku@gmail.com</p>
+                        <p><strong>Кому:</strong> vladimir1995</p>
+                    </div>
+                    <hr>
+                    <div class="email-body">123</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Всплывающее уведомление о новом сообщении -->
+        <div id="mail-toast" class="toast" onclick="goToMailFromToast()">
+            <div class="toast-header">
+                <strong>Новое сообщение</strong>
+                <span class="toast-close" onclick="closeToast(event)">×</span>
+            </div>
+            <p>От: <b>vladislavku@gmail.com</b></p>
+            <span class="toast-hint">Нажмите, чтобы прочитать</span>
+        </div>
+
+        <!-- Подвал основной страницы -->
+        <footer>
+            <p>© 2009 Rosentrot.net Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Учетные данные
+        const VALID_LOGIN = "vladimir1995";
+        const VALID_PASS = "Delorean12";
+
+        const authOverlay = document.getElementById('auth-overlay');
+        const mainSite = document.getElementById('main-site');
+        const loginForm = document.getElementById('login-form');
+        const errorMsg = document.getElementById('error-msg');
+        const mailToast = document.getElementById('mail-toast');
+
+        let isMailUnread = true;
+
+        // Обработка формы входа
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const enteredLogin = document.getElementById('username').value.trim();
+            const enteredPass = document.getElementById('password').value;
+
+            if (enteredLogin === VALID_LOGIN && enteredPass === VALID_PASS) {
+                authOverlay.style.display = 'none';
+                mainSite.style.display = 'flex';
+                errorMsg.style.display = 'none';
+
+                // Показываем уведомление о непрочитанном письме
+                if (isMailUnread) {
+                    setTimeout(() => {
+                        mailToast.classList.add('show');
+                    }, 400);
+                }
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        });
+
+        // Переключение вкладок меню
+        function openTab(tabId, clickedBtn) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            clickedBtn.classList.add('active');
+        }
+
+        // Открытие письма и снятие статуса "непрочитано"
+        function openEmail() {
+            document.getElementById('email-view').style.display = 'block';
+
+            if (isMailUnread) {
+                isMailUnread = false;
+                document.getElementById('email-item-1').classList.remove('unread');
+                document.getElementById('email-status').style.display = 'none';
+                document.getElementById('mail-badge').style.display = 'none';
+                mailToast.classList.remove('show');
+            }
+        }
+
+        // Переход в почту при клике на уведомление
+        function goToMailFromToast() {
+            const mailBtn = document.getElementById('btn-mail');
+            openTab('mail', mailBtn);
+            openEmail();
+        }
+
+        // Закрыть уведомление крестиком
+        function closeToast(event) {
+            event.stopPropagation();
+            mailToast.classList.remove('show');
+        }
+
+        // Выход из системы
+        function logout() {
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            mailToast.classList.remove('show');
+            mainSite.style.display = 'none';
+            authOverlay.style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
