@@ -4,21 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rosentrot — Личный портал</title>
-    <!-- Подключение файла стилей -->
+    <!-- Подключение вашего файла стилей deathstvo.css -->
     <link rel="stylesheet" href="deathstvo.css">
 </head>
 <body>
 
-    <!-- Экран авторизации -->
+    <!-- Окно авторизации -->
     <div id="auth-overlay">
         <div class="auth-wrapper">
-            <!-- Логотип вынесен за пределы рамки и увеличен -->
-            <img src="https://i.oneme.ru/i?r=B09HQN0Qr3SEKX3_pN1OccXYYt75JnspnqmyfT-reyYRUhyHcLq_eDmG7MVHKdZssdqB0WOUhOaXc9FiGSXprW-fy60RB5gyQd76Az4c8wM&expires=1796482975527" alt="Логотип Rosentrot" class="auth-logo">
+            <img src="https://oneme.ru" alt="Логотип Rosentrot" class="auth-logo">
             
-            <!-- Надпись о межсетевом интерфейсе -->
             <p class="auth-subtitle">Межсетевой интерфейс только для сотрудников Rosentrot.org</p>
 
-            <!-- Рамка с формой логина -->
             <div class="auth-box">
                 <h2>Вход в систему</h2>
                 <form id="login-form">
@@ -29,13 +26,11 @@
                 </form>
             </div>
 
-            <!-- Заметное предупреждение для посторонних вне рамки -->
             <div class="auth-warning">
                 Если вы не являетесь сотрудником компании Rosentrot, пожалуйста закройте страницу
             </div>
         </div>
 
-        <!-- Подвал на экране входа -->
         <footer class="auth-footer">
             <p>© 2009 Rosentrot.net Все права защищены.</p>
         </footer>
@@ -52,6 +47,9 @@
                             Почта <span id="mail-badge" class="badge">1</span>
                         </button>
                     </li>
+                    <li><button id="btn-archive" class="nav-btn" onclick="openTab('archive', this)">Архив</button></li>
+                    <li><button id="btn-staff" class="nav-btn" onclick="openTab('staff', this)">Сотрудники</button></li>
+                    <li><button id="btn-settings" class="nav-btn" onclick="openTab('settings', this)">Настройки</button></li>
                 </ul>
             </nav>
             <button class="logout-btn" onclick="logout()">Выйти</button>
@@ -70,24 +68,64 @@
                 
                 <!-- Список входящих писем -->
                 <div class="mail-list">
-                    <div id="email-item-1" class="email-item unread" onclick="openEmail()">
+                    <!-- Письмо 1 (Непрочитанное) -->
+                    <div id="email-item-0" class="email-item unread" onclick="openEmail(0)">
                         <div class="email-header">
                             <span class="email-sender">От: vladislavku@gmail.com</span>
-                            <span id="email-status" class="email-status">Новое</span>
+                            <div class="email-right">
+                                <span id="email-status-0" class="email-status">Новое</span>
+                                <span class="email-date">14.11.2009</span>
+                            </div>
                         </div>
-                        <div class="email-preview">Кому: vladimir1995 — Сообщение...</div>
+                        <div class="email-preview">Тема: Срочно! Проект заморожен — Частные лица замяли дело...</div>
+                    </div>
+
+                    <!-- Письмо 2 -->
+                    <div id="email-item-1" class="email-item" onclick="openEmail(1)">
+                        <div class="email-header">
+                            <span class="email-sender">От: admin@rosentrot.org</span>
+                            <span class="email-date">12.11.2009</span>
+                        </div>
+                        <div class="email-preview">Тема: Уведомление об отключении серверов — В связи с внешним давлением...</div>
+                    </div>
+
+                    <!-- Письмо 3 -->
+                    <div id="email-item-2" class="email-item" onclick="openEmail(2)">
+                        <div class="email-header">
+                            <span class="email-sender">От: m.kovalev@rosentrot.org</span>
+                            <span class="email-date">03.11.2009</span>
+                        </div>
+                        <div class="email-preview">Тема: Резервная копия протокола — Успел сохранить данные до проверки...</div>
                     </div>
                 </div>
 
                 <!-- Окно просмотра выбранного письма -->
                 <div id="email-view" class="email-view" style="display: none;">
                     <div class="email-meta">
-                        <p><strong>От:</strong> vladislavku@gmail.com</p>
+                        <p><strong>От:</strong> <span id="view-sender"></span></p>
                         <p><strong>Кому:</strong> vladimir1995</p>
+                        <p><strong>Дата:</strong> <span id="view-date"></span></p>
+                        <p><strong>Тема:</strong> <span id="view-subject"></span></p>
                     </div>
                     <hr>
-                    <div class="email-body">ДЖАМБО ТЫ ХУЙ</div>
+                    <div id="view-body" class="email-body"></div>
                 </div>
+            </section>
+
+            <!-- Новые пустые разделы -->
+            <section id="archive" class="tab-content">
+                <h1>Архив</h1>
+                <p class="empty-placeholder">Раздел находится в разработке. Документы временно недоступны.</p>
+            </section>
+
+            <section id="staff" class="tab-content">
+                <h1>Сотрудники</h1>
+                <p class="empty-placeholder">Раздел находится в разработке. Список персонала скрыт.</p>
+            </section>
+
+            <section id="settings" class="tab-content">
+                <h1>Настройки</h1>
+                <p class="empty-placeholder">Раздел находится в разработке.</p>
             </section>
         </main>
 
@@ -112,6 +150,28 @@
         const VALID_LOGIN = "vladimir1995";
         const VALID_PASS = "Delorean12";
 
+        // База писем
+        const emails = [
+            {
+                sender: "vladislavku@gmail.com",
+                date: "14 ноября 2009 г., 23:41",
+                subject: "Срочно! Проект заморожен",
+                body: "Владимир, нам перекрыли кислород. Анонимные частные лица полностью замяли наш проект и надавили на руководство сверху. В ближайшие дни внешний доступ к сайту Rosentrot будет закрыт, а сервера обесточат. Не используй рабочую почту для связи, пиши только через резервные каналы."
+            },
+            {
+                sender: "admin@rosentrot.org",
+                date: "12 ноября 2009 г., 18:15",
+                subject: "Уведомление об отключении серверов",
+                body: "Внимание всем сотрудникам! По распоряжению совета директоров межсетевой интерфейс Rosentrot.org переводится в режим консервации. С 15.11.2009 портал станет недоступен. Просьба завершить все текущие сессии и не выносить рабочие материалы за пределы периметра."
+            },
+            {
+                sender: "m.kovalev@rosentrot.org",
+                date: "3 ноября 2009 г., 09:20",
+                subject: "Резервная копия протокола",
+                body: "Привет. Я заметил, что из архива начали пропадать старые отчеты за прошлый год. На всякий случай скопировал ключевые файлы на внешний носитель до того, как сюда приедет комиссия. Если сайт ляжет — связь держим по старому номеру."
+            }
+        ];
+
         const authOverlay = document.getElementById('auth-overlay');
         const mainSite = document.getElementById('main-site');
         const loginForm = document.getElementById('login-form');
@@ -132,7 +192,6 @@
                 mainSite.style.display = 'flex';
                 errorMsg.style.display = 'none';
 
-                // Показываем уведомление о непрочитанном письме
                 if (isMailUnread) {
                     setTimeout(() => {
                         mailToast.classList.add('show');
@@ -155,41 +214,3 @@
             clickedBtn.classList.add('active');
         }
 
-        // Открытие письма и снятие статуса "непрочитано"
-        function openEmail() {
-            document.getElementById('email-view').style.display = 'block';
-
-            if (isMailUnread) {
-                isMailUnread = false;
-                document.getElementById('email-item-1').classList.remove('unread');
-                document.getElementById('email-status').style.display = 'none';
-                document.getElementById('mail-badge').style.display = 'none';
-                mailToast.classList.remove('show');
-            }
-        }
-
-        // Переход в почту при клике на уведомление
-        function goToMailFromToast() {
-            const mailBtn = document.getElementById('btn-mail');
-            openTab('mail', mailBtn);
-            openEmail();
-        }
-
-        // Закрыть уведомление крестиком
-        function closeToast(event) {
-            event.stopPropagation();
-            mailToast.classList.remove('show');
-        }
-
-        // Выход из системы
-        function logout() {
-            document.getElementById('username').value = '';
-            document.getElementById('password').value = '';
-            mailToast.classList.remove('show');
-            mainSite.style.display = 'none';
-            authOverlay.style.display = 'flex';
-        }
-    </script>
-
-</body>
-</html>
